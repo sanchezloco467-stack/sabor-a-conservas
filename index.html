@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sabor a Hoy: conservas artesanales de frutas de temporada. El sabor que acompaña tu día.">
+    <title>Sabor a Hoy | Conservas naturales</title>
+    <style>
+        :root {
+            --purple: #67358b;
+            --deep: #43215f;
+            --lav: #f0e8f6;
+            --lilac: #d9c5e8;
+            --cream: #fffaf3;
+            --ink: #332b35;
+            --muted: #766c78;
+            --green: #647d50
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Georgia, 'Times New Roman', serif
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .announcement {
+            background: var(--deep);
+            color: #fff;
+            text-align: center;
+            padding: 9px 14px;
+            font: 600 11px Arial, sans-serif;
+            letter-spacing: 2px
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #fffdf9ee;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #eadfee
+        }
+
+        .nav {
+            max-width: 1160px;
+            margin: auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--deep);
+            font: 700 15px Arial, sans-serif;
+            letter-spacing: .5px
+        }
+
+        .brand img {
+            width: 54px;
+            height: 54px;
+            object-fit: contain
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            font: 12px Arial, sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #51465a
+        }
+
+        nav a:hover {
+            color: var(--purple)
+        }
+
+        .cart-open {
+            border: 1px solid var(--purple);
+            background: transparent;
+            color: var(--deep);
+            border-radius: 30px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font: 12px Arial, sans-serif
+        }
+
+        .hero {
+            max-width: 1160px;
+            margin: auto;
+            min-height: 560px;
+            padding: 65px 24px 70px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px
+        }
+
+        .eyebrow {
+            font: 11px Arial, sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--purple)
+        }
+
+        h1 {
+            font-size: clamp(46px, 6vw, 78px);
+            line-height: .98;
+            letter-spacing: -2px;
+            color: var(--deep);
+            font-weight: 500;
+            margin: 20px 0
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #665b68;
+            max-width: 490px
+        }
+
+        .primary {
+            display: inline-block;
+            background: var(--purple);
+            color: white;
+            padding: 15px 24px;
+            border-radius: 2px;
+            margin-top: 15px;
+            font: 12px Arial, sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: .2s
+        }
+
+        .primary:hover {
+            background: var(--deep);
+            transform: translateY(-2px)
+        }
+
+        .hero-art {
+            position: relative;
+            text-align: center
+        }
+
+        .hero-art:before {
+            content: "";
+            position: absolute;
+            inset: 7% 8%;
+            background: #eee3f4;
+            border-radius: 48% 52% 43% 57%;
+            z-index: 0;
+            transform: rotate(-7deg)
+        }
+
+        .hero-art img {
+            position: relative;
+            width: min(100%, 490px);
+            max-height: 450px;
+            object-fit: contain;
+            mix-blend-mode: multiply
+        }
+
+        .section {
+            padding: 78px 24px
+        }
+
+        .inner {
+            max-width: 1120px;
+            margin: auto
+        }
+
+        .center {
+            text-align: center
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 46px);
+            font-weight: 500;
+            color: var(--deep);
+            margin: 12px 0
+        }
+
+        .ornament {
+            color: #a17ab9;
+            letter-spacing: 9px;
+            margin: 18px 0 26px
+        }
+
+        .story {
+            background: #f2eaf5
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .story p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #655b68
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 25px
+        }
+
+        .value {
+            background: #fffafc;
+            padding: 20px;
+            border: 1px solid #e6d9ed
+        }
+
+        .value h3 {
+            color: var(--purple);
+            font-size: 18px;
+            margin: 0 0 8px
+        }
+
+        .value p {
+            font: 14px/1.6 Arial, sans-serif;
+            margin: 0
+        }
+
+        .catalog-intro {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: var(--muted);
+            font: 15px/1.7 Arial, sans-serif
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 28px 0 38px
+        }
+
+        .filter {
+            border: 1px solid #d9c7e3;
+            background: transparent;
+            color: var(--deep);
+            padding: 10px 17px;
+            border-radius: 30px;
+            cursor: pointer;
+            font: 12px Arial, sans-serif
+        }
+
+        .filter.active,
+        .filter:hover {
+            background: var(--purple);
+            color: white;
+            border-color: var(--purple)
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px
+        }
+
+        .product {
+            background: white;
+            border: 1px solid #eee4f1;
+            box-shadow: 0 8px 26px #43215f0b;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: .25s
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 32px #43215f18
+        }
+
+        .product-img {
+            height: 245px;
+            background: #f5edf6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .product-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .tag {
+            font: 10px Arial, sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green)
+        }
+
+        .product h3 {
+            font-size: 25px;
+            color: var(--deep);
+            font-weight: 500;
+            margin: 8px 0
+        }
+
+        .product p {
+            font: 13px/1.65 Arial, sans-serif;
+            color: #716875;
+            min-height: 64px;
+            margin: 0 0 16px
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee5f0;
+            padding: 13px 0;
+            font: 13px Arial, sans-serif
+        }
+
+        .price-row strong {
+            color: var(--deep);
+            font-size: 17px
+        }
+
+        .buy-row {
+            display: flex;
+            gap: 9px;
+            margin-top: auto
+        }
+
+        .size-select {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #d9c9e2;
+            background: white;
+            padding: 11px;
+            color: #4b4052
+        }
+
+        .add {
+            background: var(--deep);
+            color: #fff;
+            border: 0;
+            padding: 11px 15px;
+            cursor: pointer;
+            font: 11px Arial, sans-serif;
+            letter-spacing: .5px
+        }
+
+        .add:hover {
+            background: var(--purple)
+        }
+
+        .note {
+            margin: 28px auto 0;
+            text-align: center;
+            font: 12px/1.6 Arial, sans-serif;
+            color: #857a87
+        }
+
+        .slogan {
+            background: var(--deep);
+            color: #fff;
+            text-align: center;
+            padding: 68px 20px
+        }
+
+        .slogan blockquote {
+            font-size: clamp(28px, 4vw, 42px);
+            font-style: italic;
+            margin: 0
+        }
+
+        .slogan p {
+            font: 11px Arial, sans-serif;
+            letter-spacing: 3px;
+            margin: 20px 0 0;
+            color: #ddcce8
+        }
+
+        .contact {
+            background: #f2eaf5
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center
+        }
+
+        .contact p {
+            font: 15px/1.8 Arial, sans-serif;
+            color: #675c6a
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px
+        }
+
+        .contact-links a {
+            padding: 13px 18px;
+            border: 1px solid var(--purple);
+            color: var(--deep);
+            font: 12px Arial, sans-serif
+        }
+
+        .contact-links a:hover {
+            background: var(--purple);
+            color: white
+        }
+
+        footer {
+            background: #2e193f;
+            color: #e9dff0;
+            text-align: center;
+            padding: 28px 18px;
+            font: 11px/1.8 Arial, sans-serif;
+            letter-spacing: .5px
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: #1b102a77;
+            z-index: 30;
+            display: none
+        }
+
+        .drawer {
+            position: fixed;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: min(420px, 100%);
+            background: #fffafc;
+            z-index: 31;
+            padding: 25px;
+            transform: translateX(105%);
+            transition: .3s;
+            display: flex;
+            flex-direction: column
+        }
+
+        .drawer.open {
+            transform: translateX(0)
+        }
+
+        .drawer-backdrop.open {
+            display: block
+        }
+
+        .drawer-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eadfee;
+            padding-bottom: 15px
+        }
+
+        .drawer h2 {
+            color: var(--deep);
+            font-weight: 500
+        }
+
+        .close {
+            border: 0;
+            background: none;
+            font-size: 25px;
+            cursor: pointer
+        }
+
+        .cart-items {
+            overflow: auto;
+            flex: 1
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            padding: 16px 0;
+            border-bottom: 1px solid #eee
+        }
+
+        .cart-item small {
+            display: block;
+            color: #817686;
+            margin-top: 5px;
+            font: 12px Arial, sans-serif
+        }
+
+        .remove {
+            border: 0;
+            background: none;
+            color: #9a5b83;
+            cursor: pointer
+        }
+
+        .cart-total {
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+            font: 14px Arial, sans-serif;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .checkout {
+            display: block;
+            text-align: center;
+            background: #238b57;
+            color: white;
+            padding: 15px;
+            margin-top: 15px;
+            font: 12px Arial, sans-serif;
+            letter-spacing: 1px
+        }
+
+        @media(max-width:800px) {
+            nav {
+                gap: 12px;
+                font-size: 10px
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 45px
+            }
+
+            .hero p {
+                margin: 0 auto
+            }
+
+            .hero-art img {
+                max-height: 340px
+            }
+
+            .story-grid,
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:560px) {
+            .nav {
+                padding: 8px 14px
+            }
+
+            .brand img {
+                width: 43px;
+                height: 43px
+            }
+
+            nav {
+                display: none
+            }
+
+            .hero {
+                min-height: auto
+            }
+
+            .products {
+                grid-template-columns: 1fr
+            }
+
+            .product-img {
+                height: 260px
+            }
+
+            .section {
+                padding: 58px 18px
+            }
+
+            .values {
+                grid-template-columns: 1fr
+            }
+
+            .story-grid {
+                gap: 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="announcement">CONSERVAS ARTESANALES DE FRUTAS DE TEMPORADA </div>
+    <header>
+        <div class="nav">
+            <a class="brand" href="#inicio"><img src="images/image1.jpg" alt="Logotipo Sabor a Hoy"><span>SABOR A
+                    HOY<br><small style="font-weight:400;letter-spacing:2px">CONSERVA NATURAL</small></span></a>
+            <nav><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#esencia">Nuestra esencia</a><a
+                    href="#contacto">Contacto</a></nav>
+            <button class="cart-open" onclick="toggleCart(true)">Carrito <span id="cart-count">0</span></button>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="inicio">
+            <div>
+                <div class="eyebrow">Fruta de temporada · Elaboración artesanal</div>
+                <h1>El sabor que<br>acompaña tu día.</h1>
+                <p>Conservas naturales elaboradas con frutas de temporada, cuidando cada detalle para llevar a tu mesa
+                    calidad, higiene y el auténtico sabor de la fruta.</p><a class="primary" href="#catalogo">Descubrir
+                    catálogo</a>
+            </div>
+            <div class="hero-art"><img src="images/image1.jpg" alt="Sabor a Hoy, conservas naturales"></div>
+        </section>
+        <section class="section story" id="esencia">
+            <div class="inner story-grid">
+                <div>
+                    <div class="eyebrow">Nuestra identidad</div>
+                    <h2 class="section-title">Hechas con cuidado,<br>pensadas para compartir.</h2>
+                    <div class="ornament">✧ ─── ◇ ─── ✧</div>
+                    <p>Somos <strong>Sabor a Hoy, S.A. de C.V.</strong>, una microempresa dedicada a elaborar conservas
+                        de frutas naturales y de temporada en frascos de vidrio. Trabajamos de manera artesanal,
+                        cuidando la calidad, higiene, buen sabor y presentación de cada producto.</p>
+                </div>
+                <div class="values">
+                    <div class="value">
+                        <h3>Nuestra misión</h3>
+                        <p>Elaborar y ofrecer conservas de frutas de temporada con calidad, higiene, buen sabor y
+                            presentación, aprovechando responsablemente la materia prima y procurando la satisfacción de
+                            los consumidores.</p>
+                    </div>
+                    <div class="value">
+                        <h3>Nuestra visión</h3>
+                        <p>Consolidarnos como un emprendimiento reconocido por la calidad, variedad de sabores, atención
+                            al cliente y uso eficiente de los recursos, ampliando gradualmente nuestros canales de
+                            venta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="catalogo">
+            <div class="inner">
+                <div class="center">
+                    <div class="eyebrow">Hecho para disfrutar</div>
+                    <h2 class="section-title">Nuestro catálogo</h2>
+                    <div class="ornament">✧ ─── ◇ ─── ✧</div>
+                    <p class="catalog-intro">Descubre nuestras conservas de frutas de temporada. Elige tu sabor y
+                        presentación favorita; todos nuestros productos vienen en frasco de vidrio.</p>
+                </div>
+                <div class="filters"><button class="filter active" data-filter="todos">Todo</button><button
+                        class="filter" data-filter="almibar">Frutas en almíbar</button><button class="filter"
+                        data-filter="mermelada">Mermeladas</button></div>
+                <div class="products" id="products"></div>
+                <p class="note">Precios sugeridos del estudio de mercado. Los precios e información se mantienen iguales
+                    en todos nuestros canales de venta.<br>Presentaciones: frasco de vidrio de 250 g y 500 g.</p>
+            </div>
+        </section>
+        <section class="slogan">
+            <blockquote>“El sabor que acompaña tu día”</blockquote>
+            <p>SABOR A HOY · CONSERVA NATURAL</p>
+        </section>
+        <section class="section contact" id="contacto">
+            <div class="inner contact-grid">
+                <div>
+                    <div class="eyebrow">Estamos para atenderte</div>
+                    <h2 class="section-title">Llevamos sabor<br>a tu mesa.</h2>
+                    <p>Encuéntranos en San Felipe del Progreso, Estado de México. Escríbenos para consultar y realizar
+                        tu pedido.</p>
+                    <div class="contact-links"><a href="https://wa.me/527221234567" target="_blank"
+                            rel="noopener">WhatsApp Business</a><a href="https://www.instagram.com/sabor.a.hoy/"
+                            target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/"
+                            target="_blank" rel="noopener">Facebook · Sabor a Hoy</a></div>
+                </div>
+                <div><img src="images/image1.jpg" alt="Logotipo Sabor a Hoy"
+                        style="display:block;width:min(100%,330px);margin:auto;mix-blend-mode:multiply">
+                    <p style="text-align:center;color:#6c5b74">Sabor a Hoy, S.A. de C.V.<br>San Felipe del Progreso,
+                        Estado de México</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>© <span id="year"></span> Sabor a Hoy, S.A. de C.V. · Conserva natural.<br>Elaboración artesanal con frutas
+        de temporada.</footer>
+    <div class="drawer-backdrop" id="backdrop" onclick="toggleCart(false)"></div>
+    <aside class="drawer" id="drawer">
+        <div class="drawer-head">
+            <h2>Tu carrito</h2><button class="close" onclick="toggleCart(false)" aria-label="Cerrar">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p style="color:#887c8e;font:14px Arial">Aún no agregas productos.</p>
+        </div>
+        <div class="cart-total"><strong>Total</strong><strong id="cart-total">$0</strong></div><a class="checkout"
+            id="checkout" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </aside>
+    <script>
+        const products = [
+            {name: "Conserva de higo", type: "almibar", label: "Fruta en almíbar", img: "image2.jpg", desc: "Higos enteros en almíbar, dulces y suaves. Ideales como postre; acompáñalos con queso, yogurt o helado.", prices: {"250 g": 95, "500 g": 170}},
+            {name: "Conserva de tejocote", type: "almibar", label: "Fruta en almíbar", img: "image3.jpg", desc: "Tejocote de temporada en almíbar, con sabor tradicional entre dulce y ligeramente ácido y textura firme.", prices: {"250 g": 80, "500 g": 145}},
+            {name: "Conserva de fresa", type: "mermelada", label: "Mermelada", img: "image4.jpg", desc: "Mermelada de fresa, dulce y untable. Ideal para pan, hot cakes, galletas o yogurt.", prices: {"250 g": 85, "500 g": 150}},
+            {name: "Conserva de durazno", type: "almibar", label: "Fruta en almíbar", img: "image5.jpg", desc: "Durazno en almíbar, dulce y suave, en piezas jugosas. Delicioso con crema o helado.", prices: {"250 g": 80, "500 g": 145}},
+            {name: "Conserva de pera", type: "almibar", label: "Fruta en almíbar", img: "image6.jpg", desc: "Pera en almíbar, de sabor dulce y suave, textura tierna y delicada. Ideal como postre ligero.", prices: {"250 g": 80, "500 g": 145}},
+            {name: "Conserva de manzana", type: "mermelada", label: "Mermelada", img: "image7.jpg", desc: "Mermelada natural de manzana, dulce y untable, con trocitos de fruta. Ideal para pan, hot cakes o yogurt.", prices: {"250 g": 85, "500 g": 150}}
+        ];
+        let cart = [];
+        const money = n => n.toLocaleString("es-MX", {style: "currency", currency: "MXN", maximumFractionDigits: 0});
+        function renderProducts(filter = "todos") {
+            const list = document.getElementById("products"); list.innerHTML = "";
+            products.filter(p => filter === "todos" || p.type === filter).forEach((p, i) => {
+                const card = document.createElement("article"); card.className = "product";
+                card.innerHTML = `<div class="product-img"><img src="images/${p.img}" alt="${p.name}" loading="lazy"></div><div class="product-body"><span class="tag">${p.label}</span><h3>${p.name}</h3><p>${p.desc}</p><div class="price-row"><span>Desde</span><strong>${money(Math.min(...Object.values(p.prices)))}</strong></div><div class="buy-row"><select class="size-select" aria-label="Presentación de ${p.name}">${Object.entries(p.prices).map(([s, v]) => `<option value="${s}">${s} · ${money(v)}</option>`).join("")}</select><button class="add">Agregar</button></div></div>`;
+                card.querySelector(".add").addEventListener("click", () => {const size = card.querySelector("select").value; addToCart(p.name, size, p.prices[size]);}); list.appendChild(card);
+            });
+        }
+        document.querySelectorAll(".filter").forEach(b => b.addEventListener("click", () => {document.querySelectorAll(".filter").forEach(x => x.classList.remove("active")); b.classList.add("active"); renderProducts(b.dataset.filter)}));
+        function addToCart(name, size, price) {const found = cart.find(x => x.name === name && x.size === size); if (found) found.qty++; else cart.push({name, size, price, qty: 1}); renderCart(); toggleCart(true)}
+        function removeItem(i) {cart.splice(i, 1); renderCart()}
+        function renderCart() {
+            document.getElementById("cart-count").textContent = cart.reduce((a, x) => a + x.qty, 0);
+            const el = document.getElementById("cart-items");
+            if (!cart.length) el.innerHTML = '<p style="color:#887c8e;font:14px Arial">Aún no agregas productos.</p>';
+            else el.innerHTML = cart.map((x, i) => `<div class="cart-item"><div><strong>${x.name}</strong><small>${x.size} · ${x.qty} × ${money(x.price)}</small></div><div><strong>${money(x.price * x.qty)}</strong><br><button class="remove" onclick="removeItem(${i})">Quitar</button></div></div>`).join("");
+            const total = cart.reduce((a, x) => a + x.price * x.qty, 0); document.getElementById("cart-total").textContent = money(total);
+            const lines = cart.map(x => `• ${x.name} (${x.size}) x${x.qty}: ${money(x.price * x.qty)}`).join("%0A");
+            const msg = cart.length ? `Hola, Sabor a Hoy. Quiero realizar este pedido:%0A${lines}%0A%0ATotal: ${money(total)}%0A¿Me pueden confirmar disponibilidad y entrega?` : "Hola, quisiera información sobre sus conservas.";
+            document.getElementById("checkout").href = `https://wa.me/527123438903?text=${encodeURIComponent(decodeURIComponent(msg))}`;
+        }
+        function toggleCart(open) {document.getElementById("drawer").classList.toggle("open", open); document.getElementById("backdrop").classList.toggle("open", open)}
+        document.getElementById("year").textContent = new Date().getFullYear(); renderProducts(); renderCart();
+    </script>
+</body>
+
+</html>
