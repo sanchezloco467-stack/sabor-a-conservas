@@ -701,9 +701,9 @@
                     <h2 class="section-title">Llevamos sabor<br>a tu mesa.</h2>
                     <p>Encuéntranos en San Felipe del Progreso, Estado de México. Escríbenos para consultar y realizar
                         tu pedido.</p>
-                    <div class="contact-links"><a href="https://wa.me/527221234567" target="_blank"
+                    <div class="contact-links"><a href="https://wa.me/525543968057" target="_blank"
                             rel="noopener">WhatsApp Business</a><a href="https://www.instagram.com/sabor.a.hoy/"
-                            target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/"
+                            target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/18pt2H3mUX/"
                             target="_blank" rel="noopener">Facebook · Sabor a Hoy</a></div>
                 </div>
                 <div><img src="images/image1.jpg" alt="Logotipo Sabor a Hoy"
@@ -757,7 +757,7 @@
             const total = cart.reduce((a, x) => a + x.price * x.qty, 0); document.getElementById("cart-total").textContent = money(total);
             const lines = cart.map(x => `• ${x.name} (${x.size}) x${x.qty}: ${money(x.price * x.qty)}`).join("%0A");
             const msg = cart.length ? `Hola, Sabor a Hoy. Quiero realizar este pedido:%0A${lines}%0A%0ATotal: ${money(total)}%0A¿Me pueden confirmar disponibilidad y entrega?` : "Hola, quisiera información sobre sus conservas.";
-            document.getElementById("checkout").href = `https://wa.me/527123438903?text=${encodeURIComponent(decodeURIComponent(msg))}`;
+            document.getElementById("checkout").href = `https://wa.me/525543968057?text=${encodeURIComponent(decodeURIComponent(msg))}`;
         }
         function toggleCart(open) {document.getElementById("drawer").classList.toggle("open", open); document.getElementById("backdrop").classList.toggle("open", open)}
         document.getElementById("year").textContent = new Date().getFullYear(); renderProducts(); renderCart();
